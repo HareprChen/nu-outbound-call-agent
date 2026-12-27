@@ -1,56 +1,139 @@
-# Outbound Call AI Agent
+# Voca: an AI agent that makes phone calls for you
 
-NU Launch Labs · Team: Coco (lead), Harper, Steve, Siddhi, Kevin · Demo: early December 2026
+**Tell it what you need, and it calls the business. When it's missing something, it pauses and asks you instead of hanging up.**
 
-A web app that places phone calls for you, such as booking or cancelling a restaurant reservation or a doctor's appointment. It starts each call with your context. When it's missing information it **pauses instead of hanging up** and pings you for a one-tap reply, with human-in-the-loop (HITL) controls throughout.
+**[View the pitch deck →](https://hareprchen.github.io/nu-outbound-call-agent/deck/)**
 
-See the kickoff one-pager: [docs/Outbound_Call_Agent_Kickoff_OnePager.pdf](docs/Outbound_Call_Agent_Kickoff_OnePager.pdf)
+Voca places real outbound phone calls, such as booking or moving a restaurant table or a doctor's
+appointment. You set up the call in a short chat. The agent calls from a Twilio number, speaks for
+you, and follows your rules. When the business asks for something you didn't cover, like a date of
+birth or a deposit, the agent says "one moment", pings you, and continues with your one-tap answer.
+After the call you get a result page that shows what you asked for next to what you actually got.
 
-Product requirements: [docs/requirements.md](docs/requirements.md) (a snapshot of the Notion PRD, which stays the master copy).
-System design: start with the [system overview](docs/system-overview.md) (diagrams), then [docs/architecture.md](docs/architecture.md) (blueprint) and [docs/tech-doc-during-call.md](docs/tech-doc-during-call.md) (During-call tech doc).
+Built by a team of five at NU Launch Labs (Northeastern University), October to December 2026.
 
-## Status
+| Live call: the agent pauses and asks you | Result: what you asked for vs. what you got |
+|---|---|
+| ![Live call](docs/images/live-call.jpg) | ![Call result](docs/images/call-result.jpg) |
 
-Build week (Nov 9–13). Each screen works with fake data on the [live site](https://nu-outbound-call-agent-frontend.vercel.app) (`/`, `/live`, `/history`), and most of the during-call backend is built. The app doesn't place real calls yet. See [docs/status.md](docs/status.md) for what's built, what's missing, and why the live site is still a demo.
+## How it works
 
-## Repo layout
+```mermaid
+flowchart LR
+    U[You: chat or<br/>template form] --> B[Brief<br/>goals · rules · what<br/>the agent may share]
+    B --> C[POST /calls<br/>Vapi + Twilio]
+    C --> A[In-call agent<br/>DeepSeek via Vapi]
+    A -- missing info --> P[Pause and ping you<br/>45 s to reply]
+    P -- your answer --> A
+    A --> R[report_outcome<br/>+ transcript]
+    R --> J[Post-call jobs<br/>outcome · shared fields<br/>· asked vs. got]
+    J --> H[Result page,<br/>call history,<br/>call-ended notice]
+```
+
+| Stage | What it does | Code |
+|---|---|---|
+| **Pre-call** | A chat or template form turns your request into a brief: must-haves, nice-to-haves, what you'd accept, and which profile fields the agent may say. A review card shows the opening line before Start. | [`frontend/src/precall/`](frontend/src/precall/), [`backend/app/briefs/`](backend/app/briefs/) |
+| **During the call** | Vapi runs the voice, DeepSeek runs the agent. Code gates and Python offer scoring check every decision against your rules. The agent pauses and pings you for anything it can't decide. You can also pause, end, or type an instruction. | [`backend/app/calls/`](backend/app/calls/), [`frontend/src/live-call/`](frontend/src/live-call/) |
+| **Post-call** | Rules decide the outcome from the transcript (booked, needs follow-up, refused…), record which personal details were said, and build the asked-vs-got rows. The result page, history table and notification show it. | [`backend/app/postcall/`](backend/app/postcall/), [`frontend/src/result/`](frontend/src/result/), [`frontend/src/history/`](frontend/src/history/) |
+| **Platform** | FastAPI on Railway, React + Vite on Vercel, Supabase (Postgres, Auth, Realtime) with row-level security on every table, JSON Schema contracts with generated Python and TypeScript types. | [`backend/`](backend/), [`supabase/`](supabase/), [`contracts/`](contracts/) |
+
+The full design: [system overview](docs/system-overview.md) (diagrams), [architecture](docs/architecture.md),
+[during-call tech doc](docs/tech-doc-during-call.md) and [project status](docs/status.md).
+
+## My contribution
+
+I owned the **post-call** area (requirements PO-1 to PO-6): everything that happens after the
+business hangs up.
+
+**Backend**
+- Built the post-call jobs that decide each call's outcome (PO-1) and which profile fields the agent
+  actually said (PO-3), from the agent's report and the transcript.
+  ([`decide.py`](backend/app/postcall/decide.py), [`jobs.py`](backend/app/postcall/jobs.py),
+  [`handlers.py`](backend/app/postcall/handlers.py))
+- Made the outcome rules strict about evidence: a refused or doubtful slot is never "Booked", a
+  readback the business later refuses is undone, refusals are judged per clause (so "full, but 8pm
+  works" can still confirm), and a weekday only confirms a date when it can mean nothing else in
+  any US time zone.
+- Built the call history and call result API: `GET /calls` and `GET /calls/{id}/result`.
+  ([`history.py`](backend/app/postcall/history.py))
+- Wrote the post-call eval suite: 55 hand-written calls covering outcome, summary details, shared
+  fields and a money guardrail, run in CI. ([`backend/evals/postcall/`](backend/evals/postcall/))
+
+**Frontend**
+- Designed the clickable prototype the team built the app from. ([`frontend/public/prototype/`](frontend/public/prototype/))
+- Built the call history screen, the end-of-call result page and its transcript view.
+  ([`history/`](frontend/src/history/), [`result/`](frontend/src/result/))
+- Connected history and results to the real API, with retry and a shared token helper
+  ([`postcall/api.ts`](frontend/src/postcall/api.ts)), and made browser Back close an open result.
+- Added the in-tab "your call ended" notification, which tells a call that just ended apart from
+  one loaded from history. ([`useCallEndedNotification.ts`](frontend/src/postcall/useCallEndedNotification.ts))
+
+After the handoff, the team lead extended the result page (clickable rows, full width) and the
+asked-vs-got rows. Those changes are in the commit log under their names.
+
+![Call history](docs/images/call-history.jpg)
+
+## Results
+
+**Post-call eval** (`uv run python -m evals.postcall.run`, rules only, no API calls):
+
+| Check | Requirement | Result |
+|---|---|---|
+| Outcome | PO-1 | 52 / 52 pass |
+| Summary details shown | PO-2 | 14 / 14 pass |
+| Fields the agent shared | PO-3 | 55 / 55 pass |
+| Wrong "booked", "cancelled" or "rescheduled" | | **0** (target 0) |
+| Outcome decision time | | P50 0.3 ms, P95 2.2 ms |
+
+Three cases are tracked as a known gap rather than hidden: an offer with a date and time ("I can do
+7:30") still reads as a confirmation. The cases record the right answer and the report shows them
+apart from the pass count.
+
+**Tests** (run 2026-12-27): 1,297 backend tests pass without a database, plus 226 database
+tests in CI. All 586 frontend tests pass.
+
+**Caveat:** Every eval call is hand-written or adapted from our own test calls with names changed.
+The numbers show the rules match these cases, not how often real businesses would be understood.
+
+## Team
+
+Coco Leung (lead, during-call), Lotto Tsao (pre-call), Steve (onboarding), Harper Chen (post-call),
+with Siddhi and Kevin, and AI pair-programming (Claude). The full history is in the commit log.
+
+## Run it
+
+**Frontend in demo mode** (no backend or keys; every screen runs on fake data):
+
+```bash
+git clone https://github.com/HareprChen/nu-outbound-call-agent.git
+cd nu-outbound-call-agent/frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173: `/` is the chat, `/live` plays a scripted call with a pause, `/history`
+shows past calls and opens their result pages.
+
+**Backend tests and the post-call eval** (Python 3.12 and [uv](https://docs.astral.sh/uv/)):
+
+```bash
+cd backend
+uv sync
+uv run pytest -m "not db" -q           # tests that need no database
+uv run python -m evals.postcall.run    # the post-call eval report
+```
+
+Running the full stack (Supabase, Vapi, Twilio, DeepSeek) is described in
+[backend/README.md](backend/README.md) and [docs/devops.md](docs/devops.md).
+
+## Repository layout
 
 ```
-backend/              FastAPI app: briefs, calls (pause and ping), Vapi adapter, webhooks
-frontend/             React + Vite web app: pre-call chat, live call, history, result
+backend/              FastAPI app: briefs, calls (pause and ping), post-call, Vapi adapter, webhooks, evals
+frontend/             React + Vite web app: pre-call chat, live call, history, result, profile
 contracts/            JSON Schemas; generated Python and TypeScript types
-supabase/migrations/  Database schema (the only place it changes)
-spikes/vapi/          Vapi probe kit
-docs/                 Requirements, system overview, architecture, status
+supabase/migrations/  Database schema, with row-level security on every table
+spikes/vapi/          Vapi probe kit and the first calls from the app
+slides/               Pitch deck source (built to GitHub Pages)
+docs/                 Requirements, system overview, architecture, status, design notes
 ```
-
-Module by module: [docs/status.md#project-structure](docs/status.md#project-structure).
-
-## How we work
-
-- `main` is the shared branch. Keep it working, and don't push to it directly.
-- Do your work on a branch off `main`, then open a pull request.
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for branch names and the PR flow.
-- Run `make setup` once, and `make check` before you push. CI runs the same checks on every PR. See [docs/devops.md](docs/devops.md).
-- AI agents follow [AGENTS.md](AGENTS.md).
-
-### Pull requests (humans and AI agents, every time)
-
-- **Title:** Conventional Commits, `type(scope): summary`, for example `feat(backend): add endpoint to start a call`. Scopes: `backend`, `frontend`, `db`, `ci`, `docs`, `spike`. CI checks it, and it becomes the commit on `main`.
-- **Description:** fill in every heading of [the PR template](.github/pull_request_template.md): "What does this change?", "How did you test it?" and "Checklist". Do not leave a heading empty or replace the template with a commit message.
-- **Testing section:** list the exact commands you ran and their results. Say plainly what you could not run (for example `make check` or `make db-check` without Docker) and what only CI will cover. Update the numbers if you merge `main` or push again.
-- **Checklist:** tick only what is true. Leave `make check` and "A teammate has reviewed it" unticked until they are.
-- **Before merging:** wait for every required check (`Hygiene and secret scan`, `Lint, test, build`, `Database migrations`, `Conventional Commits title`) to pass on the latest commit, and get one teammate's approval. Merge with **Squash and merge**.
-- One task per branch and PR. If the PR touches docs or conventions, update them in the same PR.
-
-## Timeline
-
-| Phase | Dates |
-| --- | --- |
-| Research, design, spec | Oct 21–31 |
-| Requirements + tech doc, pick the stack | Nov 2–6 |
-| Build the core call + pause-and-ask loop | Nov 9–13 |
-| Test + fix (real test calls) | Nov 16–20 |
-| Feature-complete, demo prep | Nov 23–27 |
-| Buffer | Nov 30–Dec 4 |
-| Demo | Early Dec |
