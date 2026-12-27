@@ -10,7 +10,7 @@
 > - **Caps and breakers:** the 15 min max call and one running call per brief are built. The per-user and app-wide caps, the daily spend cap, the command rate limit and the circuit breakers are not; a destination allowlist (`CALL_DESTINATION_ALLOWLIST`) stands in while the backend is open to anonymous sessions.
 > - **Sign-in** is an anonymous Supabase session per browser; there is no sign-in screen.
 > - **Latency budgets** below are targets; none has been measured.
-**Inputs:** [docs/requirements.md](requirements.md) (requirement IDs below refer to it) and the [Vapi API test design](superpowers/specs/2026-10-28-vapi-api-test-design.md).
+**Inputs:** [docs/requirements.md](requirements.md) (requirement IDs below refer to it) and the [Vapi API test design](design/vapi-api-test-design.md).
 **Depends on:** the Vapi go/no-go from the probe session. If Vapi fails probe 3, the same shape applies with Retell in the voice-platform box. Only the adapter changes.
 
 This is a high-level design. It fixes the components, the edges between them, the protocol on each edge, and the delivery rules the pause-and-ping loop needs. The language, framework and host are decided: Python 3.12 + FastAPI, plain SQL via psycopg 3, hosted on Railway (see [docs/tech-doc-during-call.md](tech-doc-during-call.md) and `backend/README.md`).
@@ -128,7 +128,7 @@ Backend modules, all in one process:
 2. **Readers ignore unknown fields** (tolerant reader). This applies to Vapi's payloads too: we validate only the fields we use and keep the raw body.
 3. **Enums are open.** Clients show an "Unknown" state for a value they don't know, never crash. Status and outcome enums (DC-14, PO-1) can grow.
 4. **Every stored event carries `schema_version`.** A breaking change gets a new event `type` or a `/v2` path, and both run side by side until the old one has no readers.
-5. **Database changes follow expand → migrate → contract**, each as its own migration (AGENTS.md rule: never edit a merged migration).
+5. **Database changes follow expand → migrate → contract**, each as its own migration (never edit a merged migration).
 
 ### Canonical call event (stored in `call_events`, pushed over E3)
 

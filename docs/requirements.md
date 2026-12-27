@@ -50,7 +50,7 @@
 
 | ID | Requirement | Details / acceptance criteria | Priority | Notes for design & eng | Owner |
 |---|---|---|---|---|---|
-| ON-1 | Sign up and sign in | Email sign-in via Supabase Auth. A user only ever sees their own profile and calls (RLS). | P1 | Eng: RLS on every table (see CONTRIBUTING). |  |
+| ON-1 | Sign up and sign in | Email sign-in via Supabase Auth. A user only ever sees their own profile and calls (RLS). | P1 | Eng: RLS on every table. |  |
 | ON-2 | Explain how the agent works | Before the profile step, show the user: the agent says it's an AI, says the call is transcribed, calls from our number, and pauses to ask you when unsure. The user acknowledges once. | P1 | Design: short, 1 screen. Sets expectations for pings. |  |
 | ON-3 | Basic profile | Name, calling name, phone, email, date of birth, address. Required: name, calling name and phone. The calling name is how the agent introduces who it is calling for (DC-1). It defaults to the full name and can be edited (e.g. "Alex" or "Alex C."). | P0 | Collect once, reuse everywhere. The profile UI explains the calling name is always said on calls. | Steve |
 | ON-4 | Extended profile | Typical availability windows, default party size, dietary needs, doctors/providers (name, office, phone), insurance (carrier, member ID). All optional, and can be added later or mid-flow. | P1 | Design: progressive. Don't block first call on this. |  |

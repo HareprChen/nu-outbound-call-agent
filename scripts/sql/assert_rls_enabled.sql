@@ -2,7 +2,7 @@
 --
 -- Why: Supabase serves the `public` schema over its REST API. A table without
 -- RLS can be read and written by anyone holding the public (anon) key, which
--- ships to every browser. CONTRIBUTING.md requires RLS in the same migration
+-- ships to every browser. The project requires RLS in the same migration
 -- that creates the table; this query is the automated check for that rule.
 do $$
 declare

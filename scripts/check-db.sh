@@ -17,7 +17,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
 if ! command -v "$SUPABASE_BIN" >/dev/null 2>&1; then
-  echo "error: Supabase CLI not found. Install it (see CONTRIBUTING.md) or set SUPABASE_BIN." >&2
+  echo "error: Supabase CLI not found. Install it (https://supabase.com/docs/guides/cli) or set SUPABASE_BIN." >&2
   exit 1
 fi
 

@@ -36,7 +36,7 @@ The screens use real data whenever `VITE_API_URL` is set; demo data remains only
 - CI in `.github/workflows/`. Evals for briefs, the in-call agent and post-call results in `backend/evals/` (not in CI); the in-call eval history is published to GitHub Pages.
 
 **Telephony:**
-- Twilio number +1 231-359-4180, imported into Vapi. KYC approved 2026-11-10.
+- A Twilio number, imported into Vapi. KYC approved 2026-11-10.
 - The in-call agent runs on DeepSeek `deepseek-flash` through Vapi, with Deepgram nova-3 and the Vapi voice "Clara". The DeepSeek key is a Vapi credential.
 - `spikes/vapi/RESULTS.md` records the first two calls from the app. The probe-kit verdicts and the go/no-go line are still blank.
 
@@ -102,7 +102,7 @@ supabase/migrations/     The schema (7 migrations; RLS on every table)
 slides/                  Demo deck (built to GitHub Pages at /deck/)
 spikes/vapi/             Vapi probe kit; RESULTS.md has the first calls from the app
 docs/                    Requirements, system overview, architecture, tech doc, result items, demo script, this page
-.github/workflows/       ci.yml, db-deploy.yml, pr-title.yml
+.github/workflows/       ci.yml
 ```
 
 Folder owners are the area owners; since 2026-11-24 most changes in every area were made by Coco.

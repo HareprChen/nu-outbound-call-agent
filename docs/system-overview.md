@@ -54,7 +54,7 @@ flowchart LR
   VAPI["Vapi<br/>voice Clara · tools · endCall"]
   DS["DeepSeek<br/>deepseek-flash"]
   DG["Deepgram nova-3"]
-  TW["Twilio +1 231-359-4180<br/>phone network → business"]
+  TW["Twilio number<br/>phone network → business"]
 
   Browser -- "E1 REST + JWT + Idempotency-Key" --> API
   Browser -- "E2 sign in anonymously" --> AUTH
@@ -624,7 +624,7 @@ Further reading:
 - Evals in `backend/evals/` (briefs, in-call, post-call) and the [demo deck](../slides/README.md)
 - [Requirements and IDs](requirements.md) (`ON-`, `PC-`, `DC-`, `PO-`)
 - [Backend README](../backend/README.md): patterns by example, lock order, ingress and registries
-- [CONTRIBUTING.md](../CONTRIBUTING.md) and [devops.md](devops.md): workflow and CI
+- [devops.md](devops.md): CI and deploys
 
 ## Try it locally
 

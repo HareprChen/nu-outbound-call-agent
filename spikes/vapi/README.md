@@ -1,6 +1,6 @@
 Throwaway probe kit for the Vapi go/no-go evaluation. Not product code; delete after the tech doc.
 
-Spec: [Vapi API test design](../../docs/superpowers/specs/2026-10-28-vapi-api-test-design.md). Record results in [RESULTS.md](RESULTS.md).
+Spec: [Vapi API test design](../../docs/design/vapi-api-test-design.md). Record results in [RESULTS.md](RESULTS.md).
 
 Python 3.11+ standard library only. Run every command from `spikes/vapi` as `python3 -m probe ...`. Calls and transcripts land in `runs/` (git-ignored; it holds teammates' transcribed voices).
 

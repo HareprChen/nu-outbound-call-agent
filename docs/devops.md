@@ -1,15 +1,6 @@
 # DevOps flow
 
-How a change gets from a branch to the shared database and to production. The running pieces are Vercel (frontend), Railway (backend), hosted Supabase, Vapi with a Twilio number, and GitHub Pages for the eval history page and the demo deck.
-
-## The flow
-
-1. Branch off an up-to-date `main` (see [CONTRIBUTING.md](../CONTRIBUTING.md) for names).
-2. Commit with Conventional Commits messages. The `commit-msg` hook rejects anything else.
-3. Run `make check` (plus `make db-check` for database changes) and push.
-4. Open a PR with a Conventional Commits title. CI runs automatically.
-5. One teammate approves, all required checks are green, then **squash and merge**.
-6. If the PR added migrations, the **Deploy database** workflow applies them to Supabase.
+How the project is checked and deployed. The running pieces are Vercel (frontend), Railway (backend), hosted Supabase, Vapi with a Twilio number, and GitHub Pages for the eval history page and the demo deck.
 
 ## Checks
 
@@ -29,9 +20,7 @@ Four subprojects have a `Makefile` with `lint`, `test` and `build`: `contracts/`
 1. Add a `Makefile` in that folder with `lint`, `test` and `build` targets, and add the folder to `SUBPROJECTS` in the root `Makefile`. The root `make lint test build` and CI then run it.
 2. Add the toolchain setup (for example `actions/setup-node` or `actions/setup-python` with dependency caching) to the `build` job in `.github/workflows/ci.yml`.
 3. Add the language's formatter and linter to `.pre-commit-config.yaml`.
-4. Add an `npm` or `uv` entry to `.github/dependabot.yml`.
-5. Add `.env.example` with every variable name the app reads, and no values.
-6. Update the stack table in `AGENTS.md`.
+4. Add `.env.example` with every variable name the app reads, and no values.
 
 The `database` job also runs the backend's database tests and the Realtime smoke check (`make -C backend realtime-smoke`) against the local Supabase stack. If that step fails, the job prints the last 200 lines of the Realtime container log.
 
@@ -47,7 +36,7 @@ Vercel's GitHub integration builds `frontend/`. Every merge to `main` goes to pr
 
 ## Backend deploys (Railway)
 
-The backend is a Railway service built from `backend/`. Coco creates it. Like Vercel, there's no workflow file; it's set up in the Railway dashboard:
+The backend is a Railway service built from `backend/`. Like Vercel, there's no workflow file; it's set up in the Railway dashboard:
 
 - Root directory: `backend`. The start command and health check are in `backend/railway.toml`. The start command runs `uv run --no-dev`, so the container installs only the runtime packages, never the dev group (pytest, ruff, mypy).
 - Environment variables: every name in `backend/.env.example`. In production:
@@ -61,7 +50,7 @@ The backend is a Railway service built from `backend/`. Coco creates it. Like Ve
 
 ## Voice (Vapi and Twilio)
 
-- The Twilio number +1 231-359-4180 is imported into Vapi as a phone number; its id is `VAPI_PHONE_NUMBER_ID`.
+- A Twilio number is imported into Vapi as a phone number; its id is `VAPI_PHONE_NUMBER_ID`.
 - Nothing needs setting in Vapi for webhooks: each call's assistant carries the server URL (`PUBLIC_BASE_URL` + `/webhooks/vapi`) and the `X-Vapi-Secret` header.
 - Vapi has no DeepSeek keys of its own. Connect the team's DeepSeek key under Vapi **Integrations** (a `deep-seek` credential), or the agent has no model and the call fails with a DeepSeek 401. Update it there whenever the key is rotated.
 
@@ -70,33 +59,4 @@ The backend is a Railway service built from `backend/`. Coco creates it. Like Ve
 The `gh-pages` branch holds two generated pages. There is no workflow; both are pushed by hand, and both are public, so they must use fake data only.
 
 - **In-call eval history:** `make -C backend eval-incall-publish` rebuilds it and commits it to `gh-pages` as `index.html`. Run it after judging an eval run.
-- **Demo deck:** `python3 slides/build_page.py OUT.html`, then commit the file to `deck/index.html` on `gh-pages`. It is served at https://cocoleunghokei.github.io/nu-outbound-call-agent/deck/. See [slides/README.md](../slides/README.md).
-- One-time setup (admin): Settings, then Pages, then Deploy from a branch, `gh-pages`, root.
-
-## One-time repository setup (admin)
-
-These settings live in GitHub, not in the repo, so a repo admin has to apply them.
-
-**Branch protection for `main`** (Settings, then Branches, or Rules):
-
-- Require a pull request before merging, with 1 approval.
-- Require status checks to pass, and require branches to be up to date. Mark these as required: `Hygiene and secret scan`, `Lint, test, build`, `Database migrations`, `Conventional Commits title`. A skipped `Database migrations` job counts as passing.
-- Block force pushes and deletions.
-
-**Merge settings** (Settings, then General): allow squash merging only, with the PR title as the commit message, and auto-delete head branches.
-
-**Database deploys** (Settings, then Environments): create an environment named `production`. Optionally add required reviewers so each migration deploy waits for approval. Then add these repository secrets:
-
-| Secret | Where to get it |
-| --- | --- |
-| `SUPABASE_ACCESS_TOKEN` | Supabase dashboard, Account, Access Tokens |
-| `SUPABASE_DB_PASSWORD` | The project's database password (ask Coco) |
-
-The project ref defaults to the one in CONTRIBUTING.md. Set a `SUPABASE_PROJECT_REF` variable to override it. Until the secrets exist, the deploy job warns and skips, and migrations are pushed by hand with `supabase db push`.
-
-## Maintenance
-
-- Dependabot opens a weekly PR that bumps the pinned GitHub Actions, and one weekly PR with all minor and patch `uv` bumps for `backend/`.
-- Dependabot also opens weekly PRs for `frontend/` npm packages: one for all minor and patch bumps, one for eslint majors, one for vite majors, and one per other major bump. TypeScript majors are ignored because `typescript-eslint` doesn't support TypeScript 7 yet; remove the `ignore` entry in `.github/dependabot.yml` once it does.
-- When two Dependabot PRs touch `package.json`, the second one conflicts after the first merges. Comment `@dependabot rebase` on it. If someone has already pushed to that branch, Dependabot won't rebase it: merge `main` in by hand, regenerate `package-lock.json` with `npm install`, and run `make lint test build`.
-- Run `pre-commit autoupdate` now and then to bump hook versions, and commit the result as `ci: update pre-commit hooks`.
+- **Demo deck:** `python3 slides/build_page.py OUT.html`, then commit the file to `deck/index.html` on `gh-pages`. It is served at https://hareprchen.github.io/nu-outbound-call-agent/deck/. See [slides/README.md](../slides/README.md).

@@ -1,6 +1,6 @@
 """Scores the offer the agent heard against the brief's structured rules (DC-4). Pure code.
 
-Plan: ``docs/superpowers/plans/2026-11-18-structured-offers.md``, section 3. The in-call
+Plan: ``docs/design/structured-offers.md``, section 3. The in-call
 model writes down what the business offered (``offer`` on ``ask_user`` and
 ``report_decision``: date, time, party size, person). This module compares that with the
 ``rules`` the brief stores on its constraints, preferences and fallbacks

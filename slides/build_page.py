@@ -6,7 +6,7 @@ S to open or close the slide list on the left.
 
     python3 slides/build_page.py out/deck/index.html
 
-The page is what the team opens at cocoleunghokei.github.io/nu-outbound-call-agent/deck/.
+The page is served at hareprchen.github.io/nu-outbound-call-agent/deck/.
 """
 
 import html

@@ -1,6 +1,6 @@
 # Vapi probe results
 
-Spec: [Vapi API test design](../../docs/superpowers/specs/2026-10-28-vapi-api-test-design.md). Verdicts are Pass, Partial or Fail. Fill in after the session.
+Spec: [Vapi API test design](../../docs/design/vapi-api-test-design.md). Verdicts are Pass, Partial or Fail. Fill in after the session.
 
 Session date:
 Operator:
@@ -107,7 +107,7 @@ The tables above are the probe-kit session. This is the first call placed end to
 | Vapi call id | `01a1f105-3c1b-7aaf-8cf9-d37aa9852a7d` |
 | Destination | a team member's phone, on `CALL_DESTINATION_ALLOWLIST` (number not recorded here) |
 | Model | `deep-seek/deepseek-flash` (decision 7; `deepseek-chat` was retired by DeepSeek on 2026-07-24) |
-| Rang and spoke | yes: the phone rang from +1 231-359-4180 and the agent spoke the DC-1 opening line |
+| Rang and spoke | yes: the phone rang from the Twilio number and the agent spoke the DC-1 opening line |
 | Duration | 37 s |
 | Ended reason | `assistant-ended-call`: the agent reported the outcome and hung up itself |
 | Tool calls seen by Vapi | `report_outcome`, then `endCall` |

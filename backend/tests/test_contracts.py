@@ -165,7 +165,7 @@ def test_ask_user_description_covers_missing_info_and_not_understood() -> None:
     assert "before you speak" in text
 
 
-# --- structured rules and offers (docs/superpowers/plans/2026-11-18-structured-offers.md) ---
+# --- structured rules and offers (docs/design/structured-offers.md) ---
 
 BRIEF_ITEM_LISTS = ("constraints", "preferences", "fallbacks")
 

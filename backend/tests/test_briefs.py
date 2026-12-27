@@ -20,7 +20,7 @@ from tests.test_auth import ISSUER, SECRET, bearer, make_token
 
 EXAMPLE = Path(__file__).resolve().parents[2] / "contracts" / "examples" / "brief.v1.valid.json"
 
-# Fake profile (AGENTS.md: fake personal data only).
+# Fake profile (fake personal data only).
 PROFILE = Snapshot.from_rows(
     [
         ("calling_name", "Alex", "share_freely"),
