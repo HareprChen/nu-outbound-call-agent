@@ -231,11 +231,11 @@ function HowItWorks({ onTour, onClose }: { onTour: () => void; onClose: () => vo
         </section>
 
         <section>
-          <h2>Results</h2>
+          <h2>Results: the post-call evaluation I owned</h2>
           <table className="tour-table">
             <thead>
               <tr>
-                <th scope="col">Post-call eval (55 calls, rules only)</th>
+                <th scope="col">Post-call eval item (55 calls, rules only)</th>
                 <th scope="col">Result</th>
               </tr>
             </thead>

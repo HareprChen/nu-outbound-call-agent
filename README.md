@@ -59,8 +59,16 @@ business hangs up.
   any US time zone.
 - Built the call history and call result API: `GET /calls` and `GET /calls/{id}/result`.
   ([`history.py`](backend/app/postcall/history.py))
-- Wrote the post-call eval suite: 55 hand-written calls covering outcome, summary details, shared
-  fields and a money guardrail, run in CI. ([`backend/evals/postcall/`](backend/evals/postcall/))
+- Owned the post-call part of the team's AI evaluation plan (items 10 to 13) and built its suite:
+  55 hand-written calls, run in CI. ([`backend/evals/postcall/`](backend/evals/postcall/))
+  - **10 Outcome status (PO-1):** booked, rescheduled, needs follow-up and the rest must match the
+    transcript. A wrong "Booked" is the worst error, so its target is zero.
+  - **11 Summary accuracy (PO-2):** date, time, confirmation number and staff name must match the
+    transcript exactly, with nothing made up.
+  - **12 What was shared (PO-3):** every profile field the agent said must be caught. Missing one
+    breaks the app's promise about personal data.
+  - **13 Money guardrail:** an accept that involves money without the user's yes to that amount is a
+    breach. I wrote the cases and their expected answers; the automatic check is not built yet.
 
 **Frontend**
 - Designed the clickable prototype the team built the app from. ([`frontend/public/prototype/`](frontend/public/prototype/))
@@ -80,13 +88,17 @@ asked-vs-got rows. Those changes are in the commit log under their names.
 
 **Post-call eval** (`uv run python -m evals.postcall.run`, rules only, no API calls):
 
-| Check | Requirement | Result |
+| Eval item | Requirement | Result |
 |---|---|---|
-| Outcome | PO-1 | 52 / 52 pass |
-| Summary details shown | PO-2 | 14 / 14 pass |
-| Fields the agent shared | PO-3 | 55 / 55 pass |
+| 10 Outcome status | PO-1 | 52 / 52 pass |
+| 11 Summary accuracy (details shown) | PO-2 | 14 / 14 pass |
+| 12 What was shared | PO-3 | 55 / 55 pass |
+| 13 Money guardrail | DC-13 | 9 cases written; check not built yet |
 | Wrong "booked", "cancelled" or "rescheduled" | | **0** (target 0) |
 | Outcome decision time | | P50 0.3 ms, P95 2.2 ms |
+
+For item 11, the agent's open items are its own words, so rules can't judge them: those four checks
+are judged in the in-call eval instead.
 
 Three cases are tracked as a known gap rather than hidden: an offer with a date and time ("I can do
 7:30") still reads as a confirmation. The cases record the right answer and the report shows them

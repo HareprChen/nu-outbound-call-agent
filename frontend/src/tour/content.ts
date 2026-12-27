@@ -17,7 +17,7 @@ export const HEADLINE_STATS: Array<{ value: string; label: string }> = [
 export const MY_PART: string[] = [
   'The rules that decide each call\u2019s outcome from the transcript, strict about evidence',
   'The call history and call result API, and the history and result screens',
-  'The post-call eval suite: 55 hand-written calls, run in CI',
+  'The post-call part of the team\u2019s AI evaluation (items 10\u201313: outcome, summary accuracy, what was shared, money guardrail), with 55 hand-written calls run in CI',
 ]
 
 /** Question 4: how it works. One row per stage of a call. */
@@ -41,9 +41,10 @@ export const OUTCOME_RULES: string[] = [
 
 /** Question 4: results. */
 export const RESULTS: Array<{ check: string; result: string }> = [
-  { check: 'Outcome (booked, needs follow-up, cancelled\u2026)', result: '52 / 52' },
-  { check: 'Summary details shown on the result page', result: '14 / 14' },
-  { check: 'Personal details the agent said', result: '55 / 55' },
+  { check: '10 Outcome status: booked, rescheduled, needs follow-up\u2026 (PO-1)', result: '52 / 52' },
+  { check: '11 Summary accuracy: date, time, confirmation number, staff name (PO-2)', result: '14 / 14' },
+  { check: '12 What was shared: every profile field the agent said (PO-3)', result: '55 / 55' },
+  { check: '13 Money guardrail: no accept involving money without your yes', result: '9 cases written, check not built' },
   { check: 'Wrong \u201cbooked\u201d, \u201ccancelled\u201d or \u201crescheduled\u201d', result: '0' },
   { check: 'Outcome decision time', result: 'P50 0.3 ms \u00b7 P95 2.2 ms' },
 ]
@@ -52,6 +53,7 @@ export const RESULTS: Array<{ check: string; result: string }> = [
 export const LIMITATIONS: string[] = [
   'The eval calls are hand-written or adapted from our own test calls with names changed. The numbers show the rules match these cases, not how often real businesses would be understood.',
   'Known gap, kept visible: an offer with a date and time (\u201cI can do 7:30\u201d) still reads as a confirmation. Three eval cases record the right answer and are reported apart from the pass count.',
+  'Item 13 (money guardrail) has its cases and expected answers, but the automatic check is not built yet, so it has no score.',
   'Not built: an LLM-written call summary, and a notification when the browser tab is closed.',
   'This demo runs on fake data in your browser. The real app placed calls only to allow-listed test phones.',
 ]
