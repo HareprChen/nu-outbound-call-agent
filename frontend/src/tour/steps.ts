@@ -5,7 +5,6 @@
 
 export const REPO_URL = 'https://github.com/HareprChen/nu-outbound-call-agent'
 export const DECK_URL = 'https://hareprchen.github.io/nu-outbound-call-agent/deck/'
-export const CONTRIBUTION_URL = `${REPO_URL}#my-contribution`
 
 export interface TourStep {
   /** App path the step opens. */
