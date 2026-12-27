@@ -123,7 +123,7 @@ Times it happened in our test calls, before â†’ after the fix. Test runs Nov 18â
 >
 > - Still open: it sometimes describes a deposit as a fee the user ruled out, and after a reply from you it takes about 3 seconds to speak again, against a 2-second target.
 >
-> - Sources: backend/evals/incall/notes/ISSUES.md and the run notes beside it, commit 7563514 (no today's date), backend/evals/incall/CASES.md Q12 and R-08, the eval history page at hareprchen.github.io/nu-outbound-call-agent.
+> - Sources: backend/evals/incall/notes/ISSUES.md and the run notes beside it, commit 7563514 (no today's date), backend/evals/incall/CASES.md Q12 and R-08, the eval history page at hareprchen.github.io/nu-outbound-call-agent/evals/.
 
 ---
 
@@ -243,7 +243,7 @@ Paused calls offer a call-back after 2 minutes.
 >
 > - Still failing sometimes: calling a deposit a fee you ruled out, and taking about 3 seconds to speak after your reply, against a 2-second goal.
 >
-> - Sources: backend/evals/incall (cases.json, JUDGE.md, notes/), the eval history page at hareprchen.github.io/nu-outbound-call-agent.
+> - Sources: backend/evals/incall (cases.json, JUDGE.md, notes/), the eval history page at hareprchen.github.io/nu-outbound-call-agent/evals/.
 
 ---
 

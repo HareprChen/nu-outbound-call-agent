@@ -3,7 +3,7 @@
 import subprocess
 from pathlib import Path
 
-from evals.incall.publish import BRANCH, git, publish_page
+from evals.incall.publish import BRANCH, PAGE_PATH, git, publish_page
 
 
 def make_repos(tmp_path: Path) -> Path:
@@ -25,7 +25,7 @@ def test_first_publish_creates_branch_and_unchanged_page_is_skipped(tmp_path: Pa
     page.write_text("<html>v1</html>", encoding="utf-8")
 
     assert publish_page(page, source) is True
-    shown = git(source, "--git-dir", str(tmp_path / "remote.git"), "show", f"{BRANCH}:index.html")
+    shown = git(source, "--git-dir", str(tmp_path / "remote.git"), "show", f"{BRANCH}:{PAGE_PATH}")
     assert shown == "<html>v1</html>"
 
     assert publish_page(page, source) is False  # same page: no empty commit
@@ -40,6 +40,6 @@ def test_second_publish_adds_a_commit_on_top(tmp_path: Path) -> None:
 
     assert publish_page(page, source) is True
     bare = str(tmp_path / "remote.git")
-    assert git(source, "--git-dir", bare, "show", f"{BRANCH}:index.html") == "<html>v2</html>"
+    assert git(source, "--git-dir", bare, "show", f"{BRANCH}:{PAGE_PATH}") == "<html>v2</html>"
     assert git(source, "--git-dir", bare, "rev-list", "--count", BRANCH) == "2"
     assert git(source, "branch", "--list") == ""  # the working repo was never touched

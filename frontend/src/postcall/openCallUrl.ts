@@ -6,6 +6,7 @@
  * only the `?open=` part changes here.
  */
 import { useEffect, useRef, useState } from 'react'
+import { NAVIGATED } from '../router'
 
 const PARAM = 'open'
 
@@ -93,9 +94,14 @@ export function useOpenCall(): [string | null, (callId: string | null) => void] 
   }
 
   useEffect(() => {
+    // Back / Forward, and `navigate()` to another `?open=` while this screen stays mounted.
     const onPop = () => navigator.current?.popped(window.location.search)
     window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    window.addEventListener(NAVIGATED, onPop)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      window.removeEventListener(NAVIGATED, onPop)
+    }
   }, [])
 
   const setOpenCall = (callId: string | null) => {

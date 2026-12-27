@@ -4,6 +4,7 @@ import { HistoryDemo } from './HistoryDemo'
 import { ProfileScreen } from './profile/ProfileScreen'
 import { livePath, navigate, useRoute, type Route } from './router'
 import { AppShell } from './shell/AppShell'
+import { TOUR_ENABLED, TourLayer } from './tour/Tour'
 
 /** The screen for a route (see `router.ts` for the routes). */
 function Screen({ route }: { route: Route }) {
@@ -23,11 +24,13 @@ function Screen({ route }: { route: Route }) {
 /** Picks the screen for the current address and puts it in the app layout with the sidebar. */
 function App() {
   const route = useRoute()
-  return (
+  const app = (
     <AppShell route={route}>
       <Screen route={route} />
     </AppShell>
   )
+  // The public demo (GitHub Pages build) adds a top bar, a welcome card and a guided tour.
+  return TOUR_ENABLED ? <TourLayer>{app}</TourLayer> : app
 }
 
 export default App

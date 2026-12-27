@@ -1,4 +1,5 @@
 import { outcomeDisplay } from '../history/format'
+import { withBase } from '../router'
 import type { CallOutcome } from '../history/types'
 
 /**
@@ -86,7 +87,7 @@ export function browserNotifyEnv(): NotifyEnv {
     },
     openResult: (url) => {
       window.focus()
-      window.location.assign(url)
+      window.location.assign(withBase(url))
     },
   }
 }

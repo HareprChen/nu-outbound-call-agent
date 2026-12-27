@@ -1,8 +1,9 @@
 """Publish the eval history page to GitHub Pages: ``make eval-incall-publish``.
 
 Rebuilds ``results/history.html`` (same as ``make eval-incall-history``), then commits it as
-``index.html`` to the ``gh-pages`` branch and pushes. The branch holds only the generated page,
-so it never touches your working tree, your current branch or normal PRs.
+``evals/index.html`` to the ``gh-pages`` branch and pushes. The branch holds only generated
+pages (the demo app at the root, this page and the deck), so it never touches your working
+tree, your current branch or normal PRs.
 
 Run it after judging an eval, so the page does not show "waiting for the judge".
 Everything on the page is public, so the eval cases must use fake data only.
@@ -23,6 +24,7 @@ from evals.incall.run import RESULTS_DIR
 
 BRANCH = "gh-pages"
 REMOTE = "origin"
+PAGE_PATH = "evals/index.html"
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -37,7 +39,7 @@ def remote_has_branch(cwd: Path, remote: str, branch: str) -> bool:
 
 
 def publish_page(page: Path, source_repo: Path, remote: str = REMOTE) -> bool:
-    """Commit ``page`` as ``index.html`` on the gh-pages branch and push it.
+    """Commit ``page`` as ``evals/index.html`` on the gh-pages branch and push it.
 
     Works in a throwaway clone of ``remote``'s gh-pages branch (or a fresh orphan branch the
     first time). Returns False, pushing nothing, when the page is unchanged.
@@ -51,9 +53,10 @@ def publish_page(page: Path, source_repo: Path, remote: str = REMOTE) -> bool:
         git(work, "remote", "add", remote, url)
         if remote_has_branch(work, remote, BRANCH):
             git(work, "pull", "--quiet", remote, BRANCH)
-        shutil.copyfile(page, work / "index.html")
+        (work / PAGE_PATH).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(page, work / PAGE_PATH)
         (work / ".nojekyll").write_text("", encoding="utf-8")  # serve the file as is
-        git(work, "add", "index.html", ".nojekyll")
+        git(work, "add", PAGE_PATH, ".nojekyll")
         if not git(work, "status", "--porcelain"):
             return False
         stamp = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")

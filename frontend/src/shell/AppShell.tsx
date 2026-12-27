@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { navigate, type Route } from '../router'
+import { navigate, withBase, type Route } from '../router'
 import { activeNav, isPlainClick, NAV_ITEMS, type NavItem } from './nav'
 import './AppShell.css'
 
@@ -29,11 +29,11 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
   return (
     <div className="app-shell">
       <nav className="app-rail" aria-label="Main">
-        <img className="app-logo" src="/app-icon.svg" alt="" width={46} height={46} />
+        <img className="app-logo" src={`${import.meta.env.BASE_URL}app-icon.svg`} alt="" width={46} height={46} />
         {NAV_ITEMS.map((item) => (
           <a
             key={item.key}
-            href={item.path}
+            href={withBase(item.path)}
             className={item.key === active ? 'app-rail-btn on' : 'app-rail-btn'}
             aria-current={item.key === active ? 'page' : undefined}
             onClick={(event) => {

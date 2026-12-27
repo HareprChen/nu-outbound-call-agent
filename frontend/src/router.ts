@@ -17,6 +17,10 @@ import { useSyncExternalStore } from 'react'
  *
  * Vercel serves `index.html` for every path (`vercel.json`), so a refresh or a shared link
  * on any of these opens the right screen.
+ *
+ * The app can also be served under a sub-path (the GitHub Pages demo build sets Vite's
+ * `base`). Routes stay base-free everywhere; only the browser address carries the base:
+ * `withBase` adds it when navigating and `stripBase` removes it when reading.
  */
 
 export type Route =
@@ -33,6 +37,20 @@ export function livePath(callId: string | null): string {
 /** The address of one call's result (summary and transcript) on the history screen. */
 export function resultPath(callId: string): string {
   return `/history?open=${encodeURIComponent(callId)}`
+}
+
+/** The sub-path the app is served under, without a trailing slash ('' at the site root). */
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '')
+
+/** The browser address for an app path such as `/history?open=1`. */
+export function withBase(path: string): string {
+  return BASE + path
+}
+
+/** The app path for a browser path: the base removed. */
+export function stripBase(pathname: string): string {
+  if (BASE && (pathname === BASE || pathname.startsWith(BASE + '/'))) return pathname.slice(BASE.length) || '/'
+  return pathname
 }
 
 /** The screen for an address. Unknown paths go to the chat home. */
@@ -58,13 +76,14 @@ function legacyRoute(params: URLSearchParams): Route {
 }
 
 // pushState doesn't fire `popstate`, so `navigate` tells subscribers itself.
-const NAVIGATED = 'app:navigated'
+export const NAVIGATED = 'app:navigated'
 
 /** Go to `to` (a path with an optional query). `replace` swaps the current history entry. */
 export function navigate(to: string, { replace = false }: { replace?: boolean } = {}): void {
-  if (to === window.location.pathname + window.location.search) return
-  if (replace) window.history.replaceState(null, '', to)
-  else window.history.pushState(null, '', to)
+  const address = withBase(to)
+  if (address === window.location.pathname + window.location.search) return
+  if (replace) window.history.replaceState(null, '', address)
+  else window.history.pushState(null, '', address)
   window.dispatchEvent(new Event(NAVIGATED))
 }
 
@@ -78,7 +97,7 @@ function subscribe(onChange: () => void): () => void {
 }
 
 function currentAddress(): string {
-  return window.location.pathname + window.location.search
+  return stripBase(window.location.pathname) + window.location.search
 }
 
 /** The current route; re-renders on `navigate` and on Back / Forward. */
