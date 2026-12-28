@@ -1,6 +1,6 @@
 # DevOps flow
 
-How the project is checked and deployed. The running pieces are Vercel (frontend), Railway (backend), hosted Supabase, Vapi with a Twilio number, and GitHub Pages for the interactive demo, the eval history page and the pitch deck.
+How the project is checked and deployed. The running pieces are Vercel (frontend), Railway (backend), hosted Supabase, Vapi with a Twilio number, and GitHub Pages for the project page with the interactive demo, the eval history page and the pitch deck.
 
 ## Checks
 
@@ -56,8 +56,10 @@ The backend is a Railway service built from `backend/`. Like Vercel, there's no 
 
 ## GitHub Pages
 
-The `gh-pages` branch holds three generated pages. There is no workflow; all are pushed by hand, and all are public, so they must use fake data only.
+The `gh-pages` branch holds four pages. There is no workflow; all are pushed by hand, and all are public, so they must use fake data only.
 
-- **Interactive demo** (the site root, https://hareprchen.github.io/nu-outbound-call-agent/): `npm run build:pages` in `frontend/` builds the app in demo mode with the guided tour (`src/tour/`) under the `/nu-outbound-call-agent/` base, plus a `404.html` copy so deep links such as `/history` load the app. Copy `frontend/dist/` to the root of `gh-pages`, keeping `deck/` and `evals/`.
+- **Project page** (the site root, https://hareprchen.github.io/nu-outbound-call-agent/): static HTML and CSS in `site/`, with the demo embedded in an iframe.
+- **Interactive demo** (`app/`): `npm run build:pages` in `frontend/` builds the app in demo mode with the guided tour (`src/tour/`) under the `/nu-outbound-call-agent/app/` base, plus a `404.html` copy that goes to the site root so deep links such as `/app/history` load the app.
+- `scripts/build-pages.sh PATH` builds both into a `gh-pages` checkout and keeps `deck/` and `evals/`. Use a separate worktree (`git worktree add ../ghp gh-pages`): the branch has no `.gitignore`, so checking it out over `main` picks up `node_modules`.
 - **In-call eval history:** `make -C backend eval-incall-publish` rebuilds it and commits it to `gh-pages` as `evals/index.html`. Run it after judging an eval run.
 - **Demo deck:** `python3 slides/build_page.py OUT.html`, then commit the file to `deck/index.html` on `gh-pages`. It is served at https://hareprchen.github.io/nu-outbound-call-agent/deck/. See [slides/README.md](../slides/README.md).

@@ -4,7 +4,8 @@
  */
 
 export const REPO_URL = 'https://github.com/HareprChen/nu-outbound-call-agent'
-export const DECK_URL = 'https://hareprchen.github.io/nu-outbound-call-agent/deck/'
+/** The project page, which embeds this demo (GitHub Pages root). */
+export const PROJECT_URL = 'https://hareprchen.github.io/nu-outbound-call-agent/'
 
 export interface TourStep {
   /** App path the step opens. */

@@ -2,9 +2,9 @@
 
 **Tell it what you need, and it calls the business. When it's missing something, it pauses and asks you instead of hanging up.**
 
-**[Try the interactive demo →](https://hareprchen.github.io/nu-outbound-call-agent/)** &nbsp;·&nbsp; [Pitch deck](https://hareprchen.github.io/nu-outbound-call-agent/deck/)
+**[Project page and live demo →](https://hareprchen.github.io/nu-outbound-call-agent/)** &nbsp;·&nbsp; [Demo full screen](https://hareprchen.github.io/nu-outbound-call-agent/app/) &nbsp;·&nbsp; [Pitch deck](https://hareprchen.github.io/nu-outbound-call-agent/deck/)
 
-The demo runs in your browser on fake data (no calls are placed). A 1-minute guided tour walks
+The demo runs in your browser on fake data (no calls are placed). A 4-step guided tour walks
 through planning a call, the agent pausing to ask you, and the post-call screens I built.
 
 Voca places real outbound phone calls, such as booking or moving a restaurant table or a doctor's
@@ -122,7 +122,7 @@ is in the commit log.
 
 ## Run it
 
-The quickest way is the [online demo](https://hareprchen.github.io/nu-outbound-call-agent/).
+The quickest way is the [online demo](https://hareprchen.github.io/nu-outbound-call-agent/app/).
 
 **Frontend in demo mode** locally (no backend or keys; every screen runs on fake data):
 
@@ -135,7 +135,7 @@ npm run dev
 
 Open http://localhost:5173: `/` is the chat, `/live` plays a scripted call with a pause, `/history`
 shows past calls and opens their result pages. `npm run dev:pages` runs the same build as the
-online demo, with the guided tour, at http://localhost:5173/nu-outbound-call-agent/.
+online demo, with the guided tour, at http://localhost:5173/nu-outbound-call-agent/app/.
 
 **Backend tests and the post-call eval** (Python 3.12 and [uv](https://docs.astral.sh/uv/)):
 
