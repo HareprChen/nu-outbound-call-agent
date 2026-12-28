@@ -45,42 +45,40 @@ The full design: [system overview](docs/system-overview.md) (diagrams), [archite
 
 ## My contribution
 
-I owned the **post-call** area (requirements PO-1 to PO-6): everything that happens after the
-business hangs up.
+I owned the **post-call** area: everything that happens after the business hangs up. These are
+the six requirements assigned to me in the team's PRD, backend and frontend:
 
-**Backend**
-- Built the post-call jobs that decide each call's outcome (PO-1) and which profile fields the agent
-  actually said (PO-3), from the agent's report and the transcript.
-  ([`decide.py`](backend/app/postcall/decide.py), [`jobs.py`](backend/app/postcall/jobs.py),
-  [`handlers.py`](backend/app/postcall/handlers.py))
-- Made the outcome rules strict about evidence: a refused or doubtful slot is never "Booked", a
-  readback the business later refuses is undone, refusals are judged per clause (so "full, but 8pm
-  works" can still confirm), and a weekday only confirms a date when it can mean nothing else in
-  any US time zone.
-- Built the call history and call result API: `GET /calls` and `GET /calls/{id}/result`.
-  ([`history.py`](backend/app/postcall/history.py))
-- Owned the post-call part of the team's AI evaluation plan (items 10 to 13) and built its suite:
-  55 hand-written calls, run in CI. ([`backend/evals/postcall/`](backend/evals/postcall/))
-  - **10 Outcome status (PO-1):** booked, rescheduled, needs follow-up and the rest must match the
-    transcript. A wrong "Booked" is the worst error, so its target is zero.
-  - **11 Summary accuracy (PO-2):** date, time, confirmation number and staff name must match the
-    transcript exactly, with nothing made up.
-  - **12 What was shared (PO-3):** every profile field the agent said must be caught. Missing one
-    breaks the app's promise about personal data.
-  - **13 Money guardrail:** an accept that involves money without the user's yes to that amount is a
-    breach. I wrote the cases and their expected answers; the automatic check is not built yet.
+| Requirement | What I built | Code |
+|---|---|---|
+| **PO-1 Outcome status** | Rules that decide booked, rescheduled, cancelled, needs follow-up or failed from the agent's report and the transcript, strict about evidence (below). Runs as a post-call job. | [`decide.py`](backend/app/postcall/decide.py), [`jobs.py`](backend/app/postcall/jobs.py), [`handlers.py`](backend/app/postcall/handlers.py) |
+| **PO-2 Summary** | The agreed date, time, confirmation number and staff name, showing only details the business actually said, never ones the agent assumed. | [`decide.py`](backend/app/postcall/decide.py) (`confirmed_details`) |
+| **PO-3 What was shared** | A record of every profile field the agent said on the call, shown on the result page. | [`decide.py`](backend/app/postcall/decide.py), [`jobs.py`](backend/app/postcall/jobs.py) |
+| **PO-4 Transcript** | The transcript on the result page, in spoken order. Audio is never stored. | [`result/`](frontend/src/result/) |
+| **PO-5 Call-ended notification** | A browser notification when a call ends while the tab is open, which tells a call that just ended apart from one loaded from history. | [`useCallEndedNotification.ts`](frontend/src/postcall/useCallEndedNotification.ts) |
+| **PO-6 Call history** | The `GET /calls` and `GET /calls/{id}/result` API, the history screen and the result page, connected to the real API with retry. Browser Back closes an open result. | [`history.py`](backend/app/postcall/history.py), [`history/`](frontend/src/history/), [`postcall/api.ts`](frontend/src/postcall/api.ts) |
 
-**Frontend**
-- Designed the clickable prototype the team built the app from. ([`frontend/public/prototype/`](frontend/public/prototype/))
-- Built the call history screen, the end-of-call result page and its transcript view.
-  ([`history/`](frontend/src/history/), [`result/`](frontend/src/result/))
-- Connected history and results to the real API, with retry and a shared token helper
-  ([`postcall/api.ts`](frontend/src/postcall/api.ts)), and made browser Back close an open result.
-- Added the in-tab "your call ended" notification, which tells a call that just ended apart from
-  one loaded from history. ([`useCallEndedNotification.ts`](frontend/src/postcall/useCallEndedNotification.ts))
+**Evidence rules for the outcome.** A refused or doubtful slot is never "Booked". A readback the
+business later refuses is undone. Refusals are judged per clause, so "full, but 8pm works" can still
+confirm. A weekday only confirms a date when it can mean nothing else in any US time zone.
 
-After the handoff, the team lead extended the result page (clickable rows, full width) and the
-asked-vs-got rows. Those changes are in the commit log under their names.
+**Post-call evaluation.** I owned the post-call part of the team's AI evaluation plan (items 10 to
+13) and built its suite: 55 hand-written calls, run in CI. ([`backend/evals/postcall/`](backend/evals/postcall/))
+- **10 Outcome status (PO-1):** must match the transcript. A wrong "Booked" is the worst error, so
+  its target is zero.
+- **11 Summary accuracy (PO-2):** date, time, confirmation number and staff name must match the
+  transcript exactly, with nothing made up.
+- **12 What was shared (PO-3):** every profile field the agent said must be caught. Missing one
+  breaks the app's promise about personal data.
+- **13 Money guardrail:** an accept that involves money without the user's yes to that amount is a
+  breach. I wrote the cases and their expected answers; the automatic check is not built yet.
+
+**Before the build** I designed the clickable prototype the team built the app from.
+([`frontend/public/prototype/`](frontend/public/prototype/))
+
+**Not built:** an LLM-written call summary (part of PO-2) and a notification when the tab is
+closed (part of PO-5). After the handoff, the team lead extended the result page (clickable rows,
+full width) and added the asked-vs-got rows. Some of my PRs were squash-merged by the lead, so they
+appear under the lead's name in the history.
 
 ![Call history](docs/images/call-history.jpg)
 

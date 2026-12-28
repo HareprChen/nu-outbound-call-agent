@@ -15,9 +15,9 @@ export const HEADLINE_STATS: Array<{ value: string; label: string }> = [
 
 /** Question 2 (10 seconds): which part is mine? */
 export const MY_PART: string[] = [
+  'Six requirements, backend and frontend: outcome status, summary, what was shared, transcript, call-ended notification and call history',
   'The rules that decide each call\u2019s outcome from the transcript, strict about evidence',
-  'The call history and call result API, and the history and result screens',
-  'The post-call part of the team\u2019s AI evaluation (items 10\u201313: outcome, summary accuracy, what was shared, money guardrail), with 55 hand-written calls run in CI',
+  'The post-call part of the team\u2019s AI evaluation (items 10\u201313), with 55 hand-written calls run in CI',
 ]
 
 /** Question 4: how it works. One row per stage of a call. */
