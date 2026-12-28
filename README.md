@@ -72,8 +72,18 @@ confirm. A weekday only confirms a date when it can mean nothing else in any US 
 - **13 Money guardrail:** an accept that involves money without the user's yes to that amount is a
   breach. I wrote the cases and their expected answers; the automatic check is not built yet.
 
-**Before the build** I designed the clickable prototype the team built the app from.
-([`frontend/public/prototype/`](frontend/public/prototype/))
+**Before the build** (October), I owned two of the team's research and design tasks, plus the call
+templates:
+- **Competitor research.** Compared existing AI calling agents, such as Google Gemini, Meta Muse
+  and Instinct, for the team's product requirements. It backed the gap the product is built on:
+  they hang up or hand the call to you when they get stuck, and none publicly offers pausing to ask
+  you mid-call.
+- **Design.** The clickable prototype the team built the app from. It covers the whole flow, each
+  screen tagged with its requirement IDs: onboarding and profile, planning a call, the live call
+  with pings, and the result and history. ([`frontend/public/prototype/`](frontend/public/prototype/))
+- **PC-2 Call templates.** Defined the restaurant and doctor templates in the prototype: the
+  questions each asks, with one-tap answer chips. The shared template format and the server code
+  that reads it were built from them. ([`docs/template-format.md`](docs/template-format.md))
 
 **Not built:** an LLM-written call summary (part of PO-2) and a notification when the tab is
 closed (part of PO-5). After the handoff, the team lead extended the result page (clickable rows,
@@ -110,8 +120,9 @@ The numbers show the rules match these cases, not how often real businesses woul
 
 ## Team
 
-Coco Leung (lead, during-call), Lotto Tsao (pre-call), Steve (onboarding), Harper Chen (post-call),
-with Siddhi and Kevin, and AI pair-programming (Claude). The full history is in the commit log.
+Coco Leung (lead, during-call), Lotto Tsao (pre-call), Steve (onboarding), Siddhi, and Harper Chen
+(post-call, competitor research and design), with AI pair-programming (Claude). The full history
+is in the commit log.
 
 ## Run it
 

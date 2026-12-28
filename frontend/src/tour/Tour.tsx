@@ -159,7 +159,7 @@ function Intro({ onTour, onHow, onExplore }: { onTour: () => void; onHow: () => 
             </span>
             <div>
               <p className="tour-mine-title">My part</p>
-              <p className="tour-mine-sub">Harper Chen · owned post-call: everything after the business hangs up</p>
+              <p className="tour-mine-sub">Harper Chen · owned post-call (everything after the business hangs up), competitor research and design</p>
             </div>
           </div>
           <ul>
