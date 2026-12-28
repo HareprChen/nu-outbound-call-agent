@@ -18,7 +18,7 @@ export const MY_PART: string[] = [
   'Six requirements, backend and frontend: outcome status, summary, what was shared, transcript, call-ended notification and call history',
   'The rules that decide each call\u2019s outcome from the transcript, strict about evidence',
   'The post-call part of the team\u2019s AI evaluation (items 10\u201313), with 55 hand-written calls run in CI',
-  'Before the build: the competitor research, the clickable prototype the app was built from, and the call templates',
+  'Before the build: the competitor research and the clickable prototype the app was built from',
 ]
 
 /** Question 4: how it works. One row per stage of a call. */
