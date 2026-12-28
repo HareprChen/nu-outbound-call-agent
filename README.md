@@ -13,7 +13,7 @@ you, and follows your rules. When the business asks for something you didn't cov
 birth or a deposit, the agent says "one moment", pings you, and continues with your one-tap answer.
 After the call you get a result page that shows what you asked for next to what you actually got.
 
-Built by a team of five at NU Launch Labs (Northeastern University), October to December 2026.
+Built by a team of four at NU Launch Labs (Northeastern University), October to December 2026.
 
 | Live call: the agent pauses and asks you | Result: what you asked for vs. what you got |
 |---|---|
@@ -120,7 +120,7 @@ The numbers show the rules match these cases, not how often real businesses woul
 
 ## Team
 
-Coco Leung (lead, during-call), Lotto Tsao (pre-call), Steve (onboarding), Siddhi, and Harper Chen
+Coco Leung (lead, during-call), Lotto Tsao (pre-call), Steve (onboarding) and Harper Chen
 (post-call, competitor research and design), with AI pair-programming (Claude). The full history
 is in the commit log.
 

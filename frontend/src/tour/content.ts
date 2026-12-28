@@ -60,4 +60,4 @@ export const LIMITATIONS: string[] = [
 ]
 
 export const TEAM =
-  'Coco Leung (lead, during-call), Lotto Tsao (pre-call), Steve (onboarding), Siddhi, and Harper Chen (post-call, competitor research and design).'
+  'Coco Leung (lead, during-call), Lotto Tsao (pre-call), Steve (onboarding) and Harper Chen (post-call, competitor research and design).'

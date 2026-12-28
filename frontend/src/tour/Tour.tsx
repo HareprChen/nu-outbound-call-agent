@@ -135,7 +135,7 @@ function Intro({ onTour, onHow, onExplore }: { onTour: () => void; onHow: () => 
         <button type="button" className="tour-close tour-intro-close" onClick={onExplore} aria-label="Close">
           ×
         </button>
-        <p className="tour-eyebrow">NU Launch Labs · Northeastern University · team of five · Dec 2026</p>
+        <p className="tour-eyebrow">NU Launch Labs · Northeastern University · team of four · Dec 2026</p>
         <h1 id="tour-intro-title">An AI agent that makes phone calls for you, and asks you instead of hanging up</h1>
         <p className="tour-lead">
           Voca books or moves a table or an appointment for you. When the business asks for something you
