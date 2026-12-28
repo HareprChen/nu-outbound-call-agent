@@ -1,15 +1,239 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/nu-outbound-call-agent/favicon.svg" />
-    <title>Voca · AI agent that makes phone calls for you</title>
-    <meta name="description" content="Voca calls businesses for you and pauses to ask you when it needs something. Interactive demo on fake data." />
-    <script type="module" crossorigin src="/nu-outbound-call-agent/assets/index-BnnTeBr0.js"></script>
-    <link rel="stylesheet" crossorigin href="/nu-outbound-call-agent/assets/index-Dc0b8E93.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voca · An AI agent that makes your phone calls and asks you instead of hanging up</title>
+<meta name="description" content="Voca places phone calls for you. When the business asks for something you didn't cover, it pauses and asks you instead of hanging up. Built at NU Launch Labs, Northeastern University.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voca: an AI agent that makes your phone calls and asks you instead of hanging up">
+<meta property="og:description" content="Pause-and-ask phone agent. Post-call rules decide each outcome from the transcript: 0 wrong &quot;booked&quot; in 55 eval calls.">
+<meta property="og:url" content="https://hareprchen.github.io/nu-outbound-call-agent/">
+<meta property="og:image" content="https://hareprchen.github.io/nu-outbound-call-agent/assets/call-result.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">V</span>Voca</a>
+    <nav class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#demo">Demo</a>
+      <a href="#how">How it works</a>
+      <a href="#rules">Outcome rules</a>
+      <a href="#results">Results</a>
+      <a href="deck/">Slides</a>
+    </nav>
+    <a class="btn btn-ghost" href="https://github.com/HareprChen/nu-outbound-call-agent">GitHub</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">NU Launch Labs · Northeastern · Dec 2026 · Team of four</p>
+      <h1>An AI agent that makes your phone calls, and <span class="hl">asks you</span> instead of hanging up.</h1>
+      <p class="lede">Today's AI callers get stuck and hang up, or hand the call back to you. <strong>Voca</strong>
+        books or moves a table or an appointment for you. When the business asks for something you didn't cover, the
+        agent says &ldquo;one moment&rdquo; and pings you, then carries on with your answer. After the call,
+        <strong>rules check the agent's claim against the transcript</strong>, so you see what you asked for next to
+        what you actually got.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#demo">Try the demo</a>
+        <a class="btn btn-ghost" href="#role">My role</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Results at a glance">
+      <div class="stat"><span class="num accent">0</span><span class="lbl">wrong &ldquo;booked&rdquo; outcomes<br>in 55 post-call eval calls</span></div>
+      <div class="stat"><span class="num">52/52</span><span class="lbl">call outcomes decided<br>correctly from the transcript</span></div>
+      <div class="stat"><span class="num">55/55</span><span class="lbl">calls where every personal<br>detail said was caught</span></div>
+      <div class="stat"><span class="num">1,883</span><span class="lbl">automated tests passing<br>(backend and frontend)</span></div>
+      <div class="hero-foot mono">Post-call eval: 55 hand-written calls, rules only · tests run 2026-12-27</div>
+    </div>
+  </div>
+</section>
+
+<section id="overview" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Overview</p>
+    <h2>A web app that places real calls, and keeps the line open while it asks you</h2>
+    <p class="sub">Four people, one area each: onboarding, planning a call, the live call, and everything after it.
+      React and Vite on Vercel, FastAPI on Railway, Supabase for data and live updates, and Vapi with a Twilio number
+      and a DeepSeek model for the voice agent. The app placed real calls to allow-listed test phones.</p>
+    <h3 class="h3-first">Key findings</h3>
+    <div class="insights">
+      <div class="insight"><b>Pause, don't hang up</b><span>The gap from our competitor research: existing agents hang up or hand the call to you when they get stuck. None publicly offers pausing to ask you mid-call.</span></div>
+      <div class="insight"><b>0 wrong &ldquo;booked&rdquo;</b><span>Telling someone they're booked when they aren't is the worst failure, so the target is zero, not a percentage. The agent's own report is never taken on trust.</span></div>
+      <div class="insight"><b>Per clause</b><span>&ldquo;We're full, but 8pm works&rdquo; is a refusal and an offer in one sentence. Judging each clause lets the 8pm booking confirm without misreading the refusal.</span></div>
+      <div class="insight"><b>Gaps kept visible</b><span>An offer with a date (&ldquo;I can do 7:30&rdquo;) still reads as a confirmation. Three eval cases record the right answer and are reported apart, not hidden.</span></div>
+    </div>
+
+    <div class="role" id="role">
+      <div class="role-head">
+        <span class="avatar">HC</span>
+        <div><p class="eyebrow">My role</p><h3>Harper Chen: post-call (PO-1 to PO-6), competitor research and design</h3></div>
+      </div>
+      <ul class="role-list">
+        <li><b>Outcome status (PO-1).</b> Rules that decide booked, rescheduled, cancelled, needs follow-up or failed from the agent's report and the transcript, run as a post-call job.</li>
+        <li><b>Summary (PO-2).</b> The agreed date, time, confirmation number and staff name, showing only details the business actually said.</li>
+        <li><b>What was shared (PO-3).</b> A record of every profile field the agent said on the call, the app's promise about personal data.</li>
+        <li><b>Transcript, notification, history (PO-4 to PO-6).</b> The call history and result API, the history and result screens with the transcript, and a notification when a call ends.</li>
+        <li><b>Post-call evaluation.</b> Owned items 10 to 13 of the team's AI evaluation plan and built the suite: 55 hand-written calls, run in CI.</li>
+        <li><b>Before the build.</b> The competitor research behind the product's edge, and the <a href="app/prototype/">clickable prototype</a> the team built the app from.</li>
+      </ul>
+    </div>
+
+    <h3 class="h3-gap">Explore the repository</h3>
+    <div class="repo-cards">
+      <a class="repo-card" href="https://github.com/HareprChen/nu-outbound-call-agent/blob/main/backend/app/postcall/decide.py"><code>postcall/decide.py</code><span>The outcome rules, the confirmed summary details and the shared fields</span><i>Open on GitHub <b aria-hidden="true">&rarr;</b></i></a>
+      <a class="repo-card" href="https://github.com/HareprChen/nu-outbound-call-agent/tree/main/backend/evals/postcall"><code>evals/postcall/</code><span>55 hand-written calls with expected answers for items 10 to 13</span><i>Open on GitHub <b aria-hidden="true">&rarr;</b></i></a>
+      <a class="repo-card" href="https://github.com/HareprChen/nu-outbound-call-agent/blob/main/backend/app/postcall/history.py"><code>postcall/history.py</code><span>The call history and call result API</span><i>Open on GitHub <b aria-hidden="true">&rarr;</b></i></a>
+      <a class="repo-card" href="https://github.com/HareprChen/nu-outbound-call-agent/tree/main/frontend/src/result"><code>frontend/src/result/</code><span>The result page: asked vs. got, what was shared, the transcript</span><i>Open on GitHub <b aria-hidden="true">&rarr;</b></i></a>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Interactive demo</p>
+    <h2>Plan a call, watch the agent pause and ask, then read the result.</h2>
+    <p class="sub">This is the real web app, running in your browser on fake data. It places no calls and sends
+      nothing. A four-step tour starts on its own; steps 3 and 4 are the screens I built.</p>
+    <div class="demo-frame">
+      <iframe src="app/" title="Voca interactive demo" loading="lazy"></iframe>
+    </div>
+    <div class="demo-bar">
+      <span>The tour sits under the demo's top bar. Close it any time and click around.</span>
+      <a class="btn btn-ghost" href="app/" target="_blank" rel="noreferrer">Open full screen &#8599;</a>
+    </div>
+    <div class="demo-fallback">
+      <a class="btn btn-primary" href="app/">Open the demo</a>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="assets/live-call.jpg" alt="Live call: the agent asks you whether to share your date of birth" loading="lazy" width="1280" height="720"><figcaption><b>Live call.</b> The clinic asks for a date of birth you set to &ldquo;Ask me first&rdquo;, so the agent asks you.</figcaption></figure>
+      <figure class="shot"><img src="assets/call-history.jpg" alt="Call history table with outcomes" loading="lazy" width="1280" height="720"><figcaption><b>Call history.</b> Every call with its outcome. <span class="tag-mine">Built by me</span></figcaption></figure>
+      <figure class="shot"><img src="assets/call-result.jpg" alt="Call result page: what you asked for vs. what you got, with the transcript" loading="lazy" width="1280" height="720"><figcaption><b>Result.</b> Asked vs. got, what was shared, and the transcript. <span class="tag-mine">Built by me</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Five stages, and the outcome is decided by rules, not by the agent</h2>
+    <p class="sub">The agent reports what it thinks happened. After the call, rules read that report and the transcript
+      and decide what to tell you. The highlighted stages are the ones I built.</p>
+    <ol class="flow five">
+      <li><div class="step">01 · Plan</div><h3>Brief</h3><p>A chat or template form becomes a brief: must-haves, what you'd accept, and which personal details the agent may say.</p><code>React · Vite · FastAPI /briefs</code></li>
+      <li><div class="step">02 · Call</div><h3>Place the call</h3><p>The agent calls from a Twilio number. Code gates check every decision against your rules.</p><code>Vapi · Twilio · DeepSeek</code></li>
+      <li><div class="step">03 · Pause</div><h3>Ask you</h3><p>&ldquo;One moment.&rdquo; You get a ping with one-tap answers and 45 seconds to reply, while the line stays open.</p><code>Supabase Realtime · pings</code></li>
+      <li class="mine"><div class="step">04 · Decide</div><h3>Outcome and summary</h3><p>Rules decide the outcome, keep only the details the business said, and record what was shared.</p><code>app/postcall · jobs worker</code></li>
+      <li class="mine"><div class="step">05 · Show</div><h3>Result and history</h3><p>The result page with asked vs. got and the transcript, the history table and a call-ended notification.</p><code>GET /calls · /calls/{id}/result</code></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rules" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Outcome rules</p>
+    <h2>Six evidence rules decide what the result page tells you</h2>
+    <p class="sub">I wrote these rules and the eval cases behind them. Each one guards against a way a call summary can
+      mislead you.</p>
+    <div class="rules">
+      <div class="rule mine"><span class="code">R1</span><h3>Never a doubtful &ldquo;Booked&rdquo;</h3><p>A refused or doubtful slot is never Booked. When in doubt, the call is Needs follow-up.</p></div>
+      <div class="rule mine"><span class="code">R2</span><h3>Judge each clause</h3><p>&ldquo;Full, but 8pm works&rdquo; can still confirm 8pm without misreading the refusal.</p></div>
+      <div class="rule mine"><span class="code">R3</span><h3>Undo a refused readback</h3><p>If the business refuses the agent's readback later in the call, the confirmation is undone.</p></div>
+      <div class="rule mine"><span class="code">R4</span><h3>A &ldquo;yes&rdquo; needs a recap</h3><p>A plain &ldquo;yes&rdquo; counts as agreement only when it answers the agent's recap.</p></div>
+      <div class="rule mine"><span class="code">R5</span><h3>Unambiguous weekdays</h3><p>&ldquo;Thursday&rdquo; confirms a date only when it can mean nothing else, in every US time zone.</p></div>
+      <div class="rule mine"><span class="code">R6</span><h3>Only what was said</h3><p>The summary shows only details the business said, never ones the agent assumed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="section alt">
+  <div class="wrap">
+    <p class="eyebrow">Results</p>
+    <h2>The post-call evaluation I owned: 55 calls, zero wrong &ldquo;booked&rdquo;</h2>
+    <p class="sub">Items 10 to 13 of the team's AI evaluation plan, run on every change in CI. Rules only, no API
+      calls, so the report is free and repeatable.</p>
+    <div class="results-grid">
+      <div class="card">
+        <h3>Post-call eval, by item</h3>
+        <table class="tbl">
+          <thead><tr><th>Item</th><th>What must hold</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>10 · PO-1</td><td>Outcome status matches the transcript</td><td class="r">52 / 52</td></tr>
+            <tr><td>11 · PO-2</td><td>Date, time, confirmation number, staff name, nothing made up</td><td class="r">14 / 14</td></tr>
+            <tr><td>12 · PO-3</td><td>Every profile field the agent said is caught</td><td class="r">55 / 55</td></tr>
+            <tr><td>13 · DC-13</td><td>No accept involving money without your yes</td><td class="todo">9 cases written, check not built</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Wrong &ldquo;booked&rdquo;, &ldquo;cancelled&rdquo; or &ldquo;rescheduled&rdquo;: <strong>0</strong>. For item 11,
+          the agent's open items are its own words, so they are judged in the in-call eval instead.</p>
+      </div>
+      <div class="card">
+        <h3>Tests and speed</h3>
+        <table class="tbl">
+          <thead><tr><th>Check</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Backend tests (no database)</td><td class="r">1,297 pass</td></tr>
+            <tr><td>Database tests, in CI</td><td class="r">226</td></tr>
+            <tr><td>Frontend tests</td><td class="r">586 pass</td></tr>
+            <tr><td>Outcome decision time</td><td class="r">P50 0.3 ms · P95 2.2 ms</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The in-call agent has its own eval, run by the team lead: <a href="evals/">eval history page</a>.</p>
+        <p class="note warn"><strong>Caveat.</strong> The eval calls are hand-written or adapted from our own test calls
+          with names changed. They show the rules match these cases, not how often real businesses would be understood.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="limits" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Limitations</p>
+    <h2>What this does and doesn't show</h2>
+    <div class="limits">
+      <div class="card"><h3>Known gap</h3><p>An offer with a date and time (&ldquo;I can do 7:30&rdquo;) still reads as a
+        confirmation. Three eval cases record the right answer and are reported apart from the pass count.</p></div>
+      <div class="card"><h3>Not built</h3><p>The automatic check for item 13 (money guardrail), an LLM-written call
+        summary, and a notification when the browser tab is closed.</p></div>
+      <div class="card"><h3>Demo on fake data</h3><p>The demo above runs in your browser with scripted data. The real
+        app placed calls only to allow-listed test phones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="section alt">
+  <div class="wrap team">
+    <div>
+      <h2>Who built it</h2>
+      <p class="sub">Coco Leung (lead, during-call), Lotto Tsao (pre-call), Steve (onboarding) and Harper Chen
+        (post-call, research and design), at NU Launch Labs, Northeastern University, October to December 2026, with
+        AI pair-programming.</p>
+    </div>
+    <div class="team-links">
+      <a class="btn btn-primary" href="https://github.com/HareprChen/nu-outbound-call-agent">Code on GitHub</a>
+      <a class="btn btn-ghost" href="deck/">Pitch deck</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">All data in the demo and the eval cases is made up or has names changed. No call recordings are
+    stored or shown.</div>
+</footer>
+
+</body>
 </html>
