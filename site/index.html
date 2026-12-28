@@ -64,13 +64,13 @@
 <section id="overview" class="section alt">
   <div class="wrap">
     <p class="eyebrow">Overview</p>
-    <h2>A web app that places real calls, and keeps the line open while it asks you</h2>
+    <h2>A web app that places real phone calls</h2>
     <p class="sub">Four people, one area each: onboarding, planning a call, the live call, and everything after it.
       React and Vite on Vercel, FastAPI on Railway, Supabase for data and live updates, and Vapi with a Twilio number
       and a DeepSeek model for the voice agent. The app placed real calls to allow-listed test phones.</p>
     <h3 class="h3-first">Key findings</h3>
     <div class="insights">
-      <div class="insight"><b>Pause, don't hang up</b><span>The gap from our competitor research: existing agents hang up or hand the call to you when they get stuck. None publicly offers pausing to ask you mid-call.</span></div>
+      <div class="insight"><b>Pause and ask</b><span>The gap from our competitor research: existing agents hang up or hand the call to you when they get stuck. None publicly offers pausing to ask you mid-call.</span></div>
       <div class="insight"><b>0 wrong &ldquo;booked&rdquo;</b><span>Telling someone they're booked when they aren't is the worst failure, so the target is zero, not a percentage. The agent's own report is never taken on trust.</span></div>
       <div class="insight"><b>Per clause</b><span>&ldquo;We're full, but 8pm works&rdquo; is a refusal and an offer in one sentence. Judging each clause lets the 8pm booking confirm without misreading the refusal.</span></div>
       <div class="insight"><b>Gaps kept visible</b><span>An offer with a date (&ldquo;I can do 7:30&rdquo;) still reads as a confirmation. Three eval cases record the right answer and are reported apart, not hidden.</span></div>
@@ -79,7 +79,7 @@
     <div class="role" id="role">
       <div class="role-head">
         <span class="avatar">HC</span>
-        <div><p class="eyebrow">My role</p><h3>Harper Chen: post-call (PO-1 to PO-6), competitor research and design</h3></div>
+        <div><p class="eyebrow">My role</p><h3>Harper Chen: post-call, research, design</h3></div>
       </div>
       <ul class="role-list">
         <li><b>Outcome status (PO-1).</b> Rules that decide booked, rescheduled, cancelled, needs follow-up or failed from the agent's report and the transcript, run as a post-call job.</li>
@@ -104,7 +104,7 @@
 <section id="demo" class="section">
   <div class="wrap">
     <p class="eyebrow">Interactive demo</p>
-    <h2>Plan a call, watch the agent pause and ask, then read the result.</h2>
+    <h2>Plan a call, watch it pause, read the result</h2>
     <p class="sub">This is the real web app, running in your browser on fake data. It places no calls and sends
       nothing. A four-step tour starts on its own; steps 3 and 4 are the screens I built.</p>
     <div class="demo-frame">
@@ -128,15 +128,15 @@
 <section id="how" class="section alt">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
-    <h2>Five stages, and the outcome is decided by rules, not by the agent</h2>
+    <h2>Rules decide the outcome, not the agent</h2>
     <p class="sub">The agent reports what it thinks happened. After the call, rules read that report and the transcript
       and decide what to tell you. The highlighted stages are the ones I built.</p>
     <ol class="flow five">
       <li><div class="step">01 · Plan</div><h3>Brief</h3><p>A chat or template form becomes a brief: must-haves, what you'd accept, and which personal details the agent may say.</p><code>React · Vite · FastAPI /briefs</code></li>
-      <li><div class="step">02 · Call</div><h3>Place the call</h3><p>The agent calls from a Twilio number. Code gates check every decision against your rules.</p><code>Vapi · Twilio · DeepSeek</code></li>
+      <li><div class="step">02 · Call</div><h3>Call</h3><p>The agent calls from a Twilio number. Code gates check every decision against your rules.</p><code>Vapi · Twilio · DeepSeek</code></li>
       <li><div class="step">03 · Pause</div><h3>Ask you</h3><p>&ldquo;One moment.&rdquo; You get a ping with one-tap answers and 45 seconds to reply, while the line stays open.</p><code>Supabase Realtime · pings</code></li>
-      <li class="mine"><div class="step">04 · Decide</div><h3>Outcome and summary</h3><p>Rules decide the outcome, keep only the details the business said, and record what was shared.</p><code>app/postcall · jobs worker</code></li>
-      <li class="mine"><div class="step">05 · Show</div><h3>Result and history</h3><p>The result page with asked vs. got and the transcript, the history table and a call-ended notification.</p><code>GET /calls · /calls/{id}/result</code></li>
+      <li class="mine"><div class="step">04 · Decide</div><h3>Outcome</h3><p>Rules decide the outcome, keep only the details the business said, and record what was shared.</p><code>app/postcall · jobs worker</code></li>
+      <li class="mine"><div class="step">05 · Show</div><h3>Result</h3><p>The result page with asked vs. got and the transcript, the history table and a call-ended notification.</p><code>GET /calls · /calls/{id}/result</code></li>
     </ol>
   </div>
 </section>
@@ -144,7 +144,7 @@
 <section id="rules" class="section">
   <div class="wrap">
     <p class="eyebrow">Outcome rules</p>
-    <h2>Six evidence rules decide what the result page tells you</h2>
+    <h2>Six rules decide what you're told</h2>
     <p class="sub">I wrote these rules and the eval cases behind them. Each one guards against a way a call summary can
       mislead you.</p>
     <div class="rules">
@@ -161,7 +161,7 @@
 <section id="results" class="section alt">
   <div class="wrap">
     <p class="eyebrow">Results</p>
-    <h2>The post-call evaluation I owned: 55 calls, zero wrong &ldquo;booked&rdquo;</h2>
+    <h2>Post-call eval: 55 calls, 0 wrong &ldquo;booked&rdquo;</h2>
     <p class="sub">Items 10 to 13 of the team's AI evaluation plan, run on every change in CI. Rules only, no API
       calls, so the report is free and repeatable.</p>
     <div class="results-grid">
